@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;1,700&family=Inter:wght@200;400&display=swap');
+
+:root {
+    --serif: 'Bodoni Moda', serif;
+    --sans: 'Inter', sans-serif;
+    --text-color: #1a1a1a;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-image: url('FONDO.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--text-color);
+    font-family: var(--sans);
+    min-height: 100vh;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(255, 255, 255, 0.15); 
+    z-index: -1;
+}
+
+nav {
+    padding: 30px;
+    display: flex;
+    justify-content: space-between;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+}
+
+.nav-links { display: flex; gap: 25px; }
+
+.nav-links a {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: inherit;
+    border-bottom: 1px solid transparent;
+    transition: 0.3s;
+}
+
+.nav-links a.active, .nav-links a:hover { border-bottom: 1px solid var(--text-color); }
+
+.logo { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; font-weight: 600; }
+
+.main-content {
+    padding: 180px 40px 100px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+header h1 {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 15vw, 10rem);
+    font-style: italic;
+    text-transform: uppercase;
+    line-height: 0.8;
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.description {
+    font-size: 18px;
+    line-height: 1.8;
+    text-align: justify;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.tracklist-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+.movement { border-top: 1px solid rgba(0,0,0,0.15); padding-top: 25px; }
+.movement h2 { font-family: var(--serif); font-size: 13px; font-style: italic; text-transform: uppercase; margin-bottom: 40px; }
+ul { list-style: none; }
+li { font-size: 11px; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 1px; }
+
+.text-page h2 { font-family: var(--serif); font-size: 60px; font-style: italic; text-transform: uppercase; text-align: center; }
+
+.footer-links { margin-top: 100px; text-align: center; }
+.footer-links a { color: inherit; text-decoration: none; font-size: 11px; letter-spacing: 3px; border-bottom: 1px solid currentColor; padding-bottom: 5px; }
+
+@media (max-width: 900px) { .tracklist-grid { grid-template-columns: 1fr 1fr; } }

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KATHARSIS — HOME</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Estilos específicos para la composición de la Home */
+        .home-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 40px;
+        }
+
+        .cover-wrapper {
+            flex: 1;
+            max-width: 500px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .album-cover {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background-color: #ddd; /* Color temporal mientras carga */
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            object-fit: cover;
+            border-radius: 2px;
+            transition: transform 0.5s ease;
+        }
+
+        .album-cover:hover {
+            transform: scale(1.02);
+        }
+
+        .info-wrapper {
+            flex: 1;
+            max-width: 500px;
+            text-align: left;
+        }
+
+        @media (max-width: 900px) {
+            .home-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .info-wrapper {
+                text-align: center;
+            }
+            .cover-wrapper {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Rocar Yass ®</div>
+        <div class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="tracklist.html">Tracklist</a>
+            <a href="">Lyrics</a>
+            <a href="">Credits</a>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <header style="text-align: center; margin-bottom: 60px;">
+            <p style="font-size: 10px; letter-spacing: 5px; text-transform: uppercase; margin-bottom: 15px; opacity: 0.6;">Rocar Yass presenta</p>
+            <h1>Katharsis</h1>
+        </header>
+
+        <div class="home-container">
+            <div class="cover-wrapper">
+                <img src="PORTADA.jpg" alt="Katharsis Album Cover" class="album-cover">
+            </div>
+
+            <div class="info-wrapper">
+                <div class="description">
+                    "Katharsis" es más que un álbum; es un proceso de liberación sonora. A través de cuatro movimientos meticulosamente diseñados, Rocar Yass explora los límites de la emoción humana, desde el deseo más profundo hasta la purificación final. Una pieza editorial convertida en música.
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-links" style="margin-top: 120px;">
+            <a href="https://youtube.com/playlist?list=PLLtpbo8ZVWRYTiAXUAL2AtpS7uiSPn-eL&si=xpjQTYgU-UlxTiZz" target="_blank">ESCUCHAR EN YOUTUBE</a>
+        </div>
+    </div>
+
+</body>
+</html>

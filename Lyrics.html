@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LYRICS — KATHARSIS</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .lyrics-container {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 60px;
+            margin-top: 40px;
+        }
+
+        .lyrics-nav {
+            border-right: 1px solid rgba(0,0,0,0.1);
+            height: 75vh;
+            overflow-y: auto;
+            padding-right: 20px;
+        }
+
+        .lyrics-nav h3 {
+            font-family: var(--serif);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+            opacity: 0.5;
+        }
+
+        .lyrics-nav ul { list-style: none; }
+
+        .lyrics-nav li {
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            line-height: 1.4;
+        }
+
+        .lyrics-nav li span {
+            display: block;
+            font-weight: 200;
+            color: #ffffff;
+            font-size: 9px;
+            margin-top: 2px;
+        }
+
+        .lyrics-nav li:hover { opacity: 0.5; transform: translateX(5px); }
+
+        .lyrics-display {
+            text-align: center;
+            padding: 0 40px;
+            transition: opacity 0.3s ease;
+        }
+
+        #song-title {
+            font-family: var(--serif);
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-style: italic;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        #song-feat {
+            color: #ffffff;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 50px;
+        }
+
+        .lyric-text {
+            font-size: 16px;
+            line-height: 2.2;
+            letter-spacing: 1px;
+            white-space: pre-line;
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 300;
+            text-align: center;
+        }
+
+        .lyrics-nav::-webkit-scrollbar { width: 2px; }
+        .lyrics-nav::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.3); }
+
+        @media (max-width: 1000px) {
+            .lyrics-container { grid-template-columns: 1fr; }
+            .lyrics-nav { border-right: none; height: 250px; border-bottom: 1px solid rgba(0,0,0,0.1); }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Rocar Yass ®</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="tracklist.html">Tracklist</a>
+            <a href="lyrics.html" class="active">Lyrics</a>
+            <a href="credits.html">Credits</a>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="lyrics-container">
+            <aside class="lyrics-nav">
+                <h3>Movimientos I — IV</h3>
+                <ul id="song-list"></ul>
+            </aside>
+
+            <main class="lyrics-display" id="display">
+                <h2 id="song-title">KATHARSIS</h2>
+                <p id="song-feat">Selecciona una composición</p>
+                <div class="lyric-text" id="lyric-content">Explora los textos del álbum.</div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        const songs = {
+            "bobo": {
+                title: "Bobo",
+                feat: "Ft. Rosalía",
+                lyrics: "[Intro: Kenia OS & ROSALÍA]\n(Dentro de poco va a ser demasiado tarde\nMira, niño, si tú sigues por ahí)\n\nNo quiero más mensajes, dímelo a la cara (Eh)\nQue ya me cansé de tanto imaginar\nHablan mucho, pero siempre queda en nada (En na')\n¿Qué va a ser? ¿Qué va a ser?\n\n[Pre-Coro: Kenia OS]\n¿Y qué va a pasar cuando estés aquí? Dime qué harías\nQue ya no quiero soñarte de noche y pensarte de día\n\n[Coro: Kenia OS]\nMuchos detrás de mí y yo sentada aquí\nMirando mi cel, esperando por ti\nCuando suena, uh-uh-uh-uh-uh\nQuiero hacerte uh-uh-uh-uh-uh\nMuchos me hacen reír y yo sentada aquí (Reír)\nMirando mi cel, cuándo vas a escribir\nPa' que suene, uh-uh-uh-uh-uh\nY hagamos el uh-uh-uh-uh-uh\n\n[Verso 1: ROSALÍA]\nEstoy brillando con highlighter, ¿no lo ves?\nUn clavel en mi melena, ¿no lo ves?\nHe subi'o quince stories, ¿no lo ves?\nMira que quiero ser buena, ¿no lo ves?\n\nTú tienes que amarme (Tra), 'cucha la ciudad (Tra)\nLloran con mis penas (Tra), si salgo a cantar (Tra)\nTráeme el desayuno (Tra), mantenme hidratá' (Tra)\nHaz lo que te pida (Tra), te llevo a cenar (Jaja)\n\nSe te caen las lágrimas\nSi te miro y me giras sin decir na' (Calla')\nNo juegues con fuego más\nTen cuida'o que al final te vas a quemar\n\nDentro de poco va a ser demasiado tarde\nMira, niño, si tú sigues por ahí\nMe he toma'o la molestia de avisarte\nUn día despiertas y ya no me ves aquí\n\n[Verso 2: Kenia OS]\n¿Acaso tú eres bobo o te haces?\n¿Qué tengo que hacer pa' volvernos a ver?\nLo dejé tan obvio, par de historias likeé\nApúrate, apúrate"
+            },
+            "me-quedo-contigo": {
+                title: "Me Quedo Contigo",
+                feat: "/ KEYIA MUSIC & MEXAFL",
+                lyrics: "[Verso 1]\nEntrégate, no existe forma\nde amar sin ir hasta el final.\nBaby, yo contigo rompo normas,\nvales más que todo lo material.\n\nMil voces me hablan de tí\nNi un psiquiatra los borran de mí\nPa' mí eres el mundo\nEl mundo me abraza a mí\n\n[Pre-Coro]\nNací para rebelarme,\ncontra el miedo de perder,\ny me rebelo al mirarte\nbecause contigo vuelvo a creer.\n\n[Coro]\nSi me das a elegir entre tú y la riqueza,\ncon toda la grandeza que arrastra el destino,\nay, amor,\nme quedo contigo.\n\n[Verso 2]\nΓια σένα θα χωρίσω τιςθάλασσες \nκαι θα καταστρέψω την κόλαση, \nχωρίς υποσχέσεις... \nή απειλές...\n\nΘα πέθαινα για σένα. \nΘα άφηνα τον εαυτό\nμου να δηλητηριαστεί από ένα φίδι. \nΓιατί σ' αγαπώ.\n\nSi la presión crea diamantes,\nque nos apriete sin piedad,\nque en tus brazos yo resista\ny brille nuestra eternidad.\n\n[Verso 3]\nCuando el mundo se nos caiga\ny no exista un plan B,\ncuando duden mis latidos\ny el silencio quiera hablarme a mí.\nQue tu voz sea mi refugio,\nla razón para seguir."
+            },
+            "eres": {
+                title: "Eres",
+                feat: "Original Mix",
+                lyrics: "[Verso 1]\nEres\nLo que más quiero en este mundo, eso eres\nMi pensamiento más profundo, también eres\nTan solo dime lo que hago, aquí me tienes\n\n[Verso 2]\nEres\nCuando despierto, lo primero, eso eres\nLo que a mi vida le hace falta, si no vienes\nLo único precioso que en mi mente habita hoy\n\n[Coro 1]\n¿Qué más puedo decirte?\nTal vez puedo mentirte sin razón\nPero, lo que hoy siento es que, sin ti, estoy muerto\nPues, eres\nLo que más quiero en este mundo, eso eres"
+            },
+            "promesas": {
+                title: "Promesas Inventadas",
+                feat: "/ EZA",
+                lyrics: "[Intro]\nQuisiera, yo renegar\nDe este mundo, fuiste un patán\nQuisiera yo renegar\nEsa mentira dejarla pa' 'tras\n\n[Coro]\nQuisiera uno nada más,\nun momento sin mentiras,\nbecause al verme frente a ti\nya no creo en lo que decías.\n\nEn vez de dejarme ir\ncon promesas inventadas,\ndebiste decir la verdad\nantes de romperme el alma.\n\n[Puente]\nCuantos puñetazos dí, que pudieron haber sido Abrazos?\nCuantos abrazos he dado, que pudieron haber sido Puñetazos?\n\n[Verso 1]\nYo no pedí promesas envueltas en cristal,\nni cuentos bonitos que se rompen al hablar. \nMe vendiste un sueño con sabor a verdad, \npero era puro cuento, nada era real."
+            },
+            "do-re-mi": {
+                title: "Do-Re-Mi-Fa-Sola",
+                feat: "Ft. Karol G / KENINI MUSIC",
+                lyrics: "[Verso 1]\nPies, ¿para qué los quiero\nsi tengo alas para volar? sí\nBaby, yo me voy\nbecause yo ya no quiero na’, sí\n\n[Coro]\nDO RE MI FA SOLA\nME DEJASTE DO RE MI FA SOLA\nAHOGADA EN ROSÉ PASÓ LA HORA\nY TU SOMBRA NO SE BORRA\n\n[Verso 2]\nMe acusas de lo mismo que provocas,\nme miras como culpa cuando eres causa.\nMe pides que me entregue y cuando cedo\ndices que nunca valí tanto."
+            },
+            "amor-mentiras": {
+                title: "Tu Amor, Tus Mentiras & Mis Llantos",
+                feat: "/ KENI MUSIC",
+                lyrics: "[Intro]\nQuién pudiera salir de esta confusión\nPonerle distancia a tanta ilusión\n\n[Verso 1]\nEn el primero, tu amor, tus mentiras y mis llantos\nNo fue mala suerte, fue amar sin respaldo\nEn el segundo, me elijo, suelto el encanto\nAprendí que amar solo no es sagrado\n\n[Verso 5]\nTu mirada era la que me daba vida,\nesos poemas que me escribías, \neran para mí el sol de mis días."
+            },
+            "como-la-flor": {
+                title: "Como La Flor",
+                feat: "KATHARSIS Version",
+                lyrics: "[Verso 1]\nYo sé que tienes un nuevo amor\nSin embargo, te deseo lo mejor\nSi en mí no encontraste felicidad\nTal vez alguien más te la dará\n\n[Coro]\nComo la flor (Como la flor)\nCon tanto amor (Con tanto amor)\nMe diste tú, se marchitó\nMe marcho hoy, yo sé perder\nPero, a-a-ay, cómo me duele"
+            },
+            "inolvidable": {
+                title: "Inolvidable",
+                feat: "KATHARSIS Version",
+                lyrics: "[Verso 1]\nLo mejor que te puedo desear es que te vaya mal\nY lo peor que tú puedas hacer es querer regresar\nLo mejor de tu vida fui yo, no lo puedes negar\n\n[Coro]\nInolvidable\nAsí me dicen mis ex amores\nAfortunada y sin que te ofendas\nTengo cariños que sí son mejores"
+            },
+            "tsumetai": {
+                title: "Tsumetai",
+                feat: "Original Mix",
+                lyrics: "[Coro]\nPorque fuimos un sakura, amor de primavera,\nhermoso en el momento, aunque fuera a su manera.\nDuró tan poquito, pero no lo niego:\nlo que vivimos fue real, aunque no fuera eterno.\n\n[Verso 2]\nお前に俺を壊せると思うのか？\nお前なんて俺にとって取るに足りない存在だ。\n俺の心は鉄でできている。\n金属のように冷たい…\n金属のように冷たい。"
+            },
+            "rumba": {
+                title: "La Rumba Del Martirio",
+                feat: "Original Mix",
+                lyrics: "[Verso 1]\nAntes que nada te agradezco lo vivido\n21 gramos es el peso de mi martirio\npesa y ya no puedo avanzar\n\n[Verso 2]\nאת שיקרת לי כמו אויב בלילה שקט\nאני נתתי לב—ואת נתת סכין מתחת לשקט\nאבל כמו אז, כשקמתי בלי פחד מול החושך הקר\nגם היום אני לוקח את היתד—ותוקע אותה בין הזיכροנות שנשארו מאחור"
+            }
+        };
+
+        const listContainer = document.getElementById('song-list');
+        Object.keys(songs).forEach(key => {
+            const li = document.createElement('li');
+            li.innerHTML = `${songs[key].title} <span>${songs[key].feat}</span>`;
+            li.onclick = () => loadLyric(key);
+            listContainer.appendChild(li);
+        });
+
+        function loadLyric(id) {
+            const display = document.getElementById('display');
+            display.style.opacity = 0;
+            setTimeout(() => {
+                document.getElementById('song-title').innerText = songs[id].title;
+                document.getElementById('song-feat').innerText = songs[id].feat;
+                document.getElementById('lyric-content').innerText = songs[id].lyrics;
+                display.style.opacity = 1;
+                window.scrollTo({top: 0, behavior: 'smooth'});
+            }, 300);
+        }
+    </script>
+</body>
+</html>
